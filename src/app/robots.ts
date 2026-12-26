@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "",
     },
-    sitemap: "https://girishlade111.github.io/sitemap.xml",
+    sitemap: "https://anurag008w.github.io/github-portfolio-template/sitemap.xml",
   };
 }
