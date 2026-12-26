@@ -1,85 +1,83 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { StarIcon, GitCommitIcon, GitPullRequestIcon, AlertCircleIcon, FolderGit2Icon, ActivityIcon, TrendingUpIcon } from "lucide-react";
+import { StarIcon, GitCommitIcon, FolderGit2Icon, ActivityIcon, TrendingUpIcon, UsersIcon, UserPlusIcon, LayersIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
-interface GitHubStats {
-  totalCommits: number;
-  publicRepos: number;
+const GITHUB_USER = "anurag008w";
+
+interface GithubNumbers {
+  stars: number;
+  commits: number;
+  repos: number;
+  projects: number;
   followers: number;
   following: number;
 }
 
 export const AboutSection = () => {
-  const [githubStats, setGithubStats] = useState<GitHubStats | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [numbers, setNumbers] = useState<GithubNumbers | null>(null);
 
   useEffect(() => {
-    const fetchGitHubStats = async () => {
+    let cancelled = false;
+
+    const loadNumbers = async () => {
       try {
-        // Static-site friendly: query the public GitHub API directly
-        // (no server-side /api proxy — this repo builds with output:"export").
         const oneYearAgo = new Date();
         oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
         const dateQuery = oneYearAgo.toISOString().split("T")[0];
 
-        const [commitsResponse, userResponse] = await Promise.all([
-          fetch(
-            `https://api.github.com/search/commits?q=author:girishlade111+author-date:>=${dateQuery}&per_page=1`,
-            { headers: { Accept: "application/vnd.github.cloak-preview+json" } }
-          ),
-          fetch("https://api.github.com/users/girishlade111", {
+        const [userRes, reposRes, commitsRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${GITHUB_USER}`, {
             headers: { Accept: "application/vnd.github.v3+json" },
           }),
+          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100`, {
+            headers: { Accept: "application/vnd.github.v3+json" },
+          }),
+          fetch(
+            `https://api.github.com/search/commits?q=author:${GITHUB_USER}+author-date:>=${dateQuery}&per_page=1`,
+            { headers: { Accept: "application/vnd.github.cloak-preview+json" } }
+          ),
         ]);
 
-        if (commitsResponse.ok && userResponse.ok) {
-          const commitsData = await commitsResponse.json();
-          const userData = await userResponse.json();
-          setGithubStats({
-            totalCommits: commitsData.total_count || 0,
-            publicRepos: userData.public_repos || 0,
-            followers: userData.followers || 0,
-            following: userData.following || 0,
-          });
-        }
-      } catch (error) {
-        console.error("Failed to fetch GitHub stats:", error);
-      } finally {
-        setIsLoading(false);
+        const user = userRes.ok ? await userRes.json() : null;
+        const repos = reposRes.ok ? await reposRes.json() : [];
+        const commits = commitsRes.ok ? await commitsRes.json() : null;
+        if (cancelled) return;
+
+        const list = Array.isArray(repos) ? repos : [];
+        setNumbers({
+          stars: list.reduce(
+            (sum: number, repo: { stargazers_count: number }) => sum + (repo.stargazers_count || 0),
+            0
+          ),
+          commits: commits && typeof commits.total_count === "number" ? commits.total_count : 0,
+          repos: user && typeof user.public_repos === "number" ? user.public_repos : list.length,
+          projects: list.filter((repo: { fork: boolean }) => !repo.fork).length,
+          followers: user && typeof user.followers === "number" ? user.followers : 0,
+          following: user && typeof user.following === "number" ? user.following : 0,
+        });
+      } catch {
+        // Leave the tiles showing dots rather than a made-up number.
       }
     };
 
-    fetchGitHubStats();
+    loadNumbers();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  const formatNumber = (num: number): string => {
-    if (num >= 1000) {
-      return `${(num / 1000).toFixed(1)}K+`;
-    }
-    return num.toString();
-  };
+  const show = (value: number | undefined): string =>
+    typeof value === "number" ? value.toLocaleString("en-IN") : "…";
 
   const stats = [
-    { icon: StarIcon, label: "Stars Earned", value: "588", color: "text-yellow-400", bg: "bg-yellow-400/10" },
-    { 
-      icon: GitCommitIcon, 
-      label: "Total Commits (Last Year)", 
-      value: isLoading ? "..." : (githubStats ? formatNumber(githubStats.totalCommits) : "3.8K+"), 
-      color: "text-emerald-400",
-      bg: "bg-emerald-400/10"
-    },
-    { icon: GitPullRequestIcon, label: "Pull Requests", value: "16", color: "text-violet-400", bg: "bg-violet-400/10" },
-    { icon: AlertCircleIcon, label: "Issues", value: "42", color: "text-red-400", bg: "bg-red-400/10" },
-    { 
-      icon: FolderGit2Icon, 
-      label: "Repositories", 
-      value: isLoading ? "..." : (githubStats ? githubStats.publicRepos.toString() : "614"), 
-      color: "text-blue-400",
-      bg: "bg-blue-400/10"
-    },
-    { icon: ActivityIcon, label: "Contributions", value: "3,183+", color: "text-primary", bg: "bg-primary/10" },
+    { icon: FolderGit2Icon, label: "Public Repositories", value: show(numbers?.repos), color: "text-blue-400", bg: "bg-blue-400/10" },
+    { icon: LayersIcon, label: "Projects Built", value: show(numbers?.projects), color: "text-cyan-400", bg: "bg-cyan-400/10" },
+    { icon: GitCommitIcon, label: "Commits (Last Year)", value: show(numbers?.commits), color: "text-emerald-400", bg: "bg-emerald-400/10" },
+    { icon: StarIcon, label: "Stars Earned", value: show(numbers?.stars), color: "text-yellow-400", bg: "bg-yellow-400/10" },
+    { icon: UsersIcon, label: "Followers", value: show(numbers?.followers), color: "text-violet-400", bg: "bg-violet-400/10" },
+    { icon: UserPlusIcon, label: "Following", value: show(numbers?.following), color: "text-rose-400", bg: "bg-rose-400/10" },
   ];
 
   return (
@@ -106,9 +104,10 @@ export const AboutSection = () => {
             Who Am I
           </h2>
           <p className="text-lg text-secondary max-w-3xl mx-auto leading-relaxed">
-            I'm <span className="text-primary font-semibold">Girish Balaso Lade</span> — a developer, designer, and AI enthusiast 
-            passionate about creating open-source tools and modern web experiences. 
-            I love mixing creativity with code to bring design to life.
+            I'm <span className="text-primary font-semibold">Anurag Wankhede</span>, a Class 12 student
+            from Maharashtra who builds apps by directing AI. The idea, the features and the interface
+            are mine, the code comes from models. I build the tools I need first: study planners, a
+            wallpaper studio, small web experiments. All of it public on GitHub.
           </p>
         </motion.div>
 
@@ -135,6 +134,17 @@ export const AboutSection = () => {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-10 flex items-center justify-center gap-2 text-sm text-secondary"
+        >
+          <ActivityIcon size={16} className="text-primary" />
+          <span>All numbers above are read live from the GitHub API for @{GITHUB_USER}.</span>
+        </motion.div>
       </div>
     </section>
   );
