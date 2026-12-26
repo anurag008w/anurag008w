@@ -7,7 +7,8 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
 
-const BASE_URL = "https://girishlade111.github.io";
+const BASE_URL = "https://anurag008w.github.io/github-portfolio-template";
+const GITHUB_URL = "https://github.com/anurag008w";
 
 export const viewport: Viewport = {
   themeColor: "#6366f1",
@@ -18,32 +19,27 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Girish Lade — UX/UI Designer & Developer | Open Source Portfolio",
-    template: "%s | Girish Lade",
-    absolute: "Girish Lade — UX/UI Designer & Developer | Open Source Portfolio",
+    default: "Anurag Wankhede - App Builder | Portfolio",
+    template: "%s | Anurag Wankhede",
+    absolute: "Anurag Wankhede - App Builder | Portfolio",
   },
-  description: "Portfolio of Girish Balaso Lade - UX/UI Designer, AI Agent Builder, and Open Source Developer. Explore projects, GitHub contributions, and connect. Building tools people actually use for free.",
+  description: "Portfolio of Anurag Wankhede - a student who builds apps by directing AI. Real projects, live GitHub numbers, and links to the sites he has shipped.",
   keywords: [
-    "Girish Lade",
-    "Girish Balaso Lade",
+    "Anurag Wankhede",
     "Portfolio",
-    "UX Designer",
-    "UI Designer",
-    "Developer",
-    "Open Source Developer",
-    "AI Agent Builder",
-    "Frontend Developer",
-    "React Developer",
-    "Next.js Developer",
-    "TypeScript Developer",
+    "App Builder",
+    "AI-Assisted Developer",
+    "Student",
+    "Open Source",
     "GitHub",
     "Web Developer",
-    "Startup Founder",
-    "Lade Stack",
+    "JavaScript",
+    "TypeScript",
+    "India",
   ],
-  authors: [{ name: "Girish Lade", url: "https://github.com/girishlade111" }],
-  creator: "Girish Lade",
-  publisher: "Girish Lade",
+  authors: [{ name: "Anurag Wankhede", url: GITHUB_URL }],
+  creator: "Anurag Wankhede",
+  publisher: "Anurag Wankhede",
   robots: {
     index: true,
     follow: true,
@@ -66,15 +62,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: BASE_URL,
-    siteName: "Girish Lade Portfolio",
-    title: "Girish Lade — UX/UI Designer & Developer | Open Source Portfolio",
-    description: "Portfolio of Girish Balaso Lade - UX/UI Designer, AI Agent Builder, and Open Source Developer. Explore projects, GitHub contributions, and connect.",
+    siteName: "Anurag Wankhede Portfolio",
+    title: "Anurag Wankhede - App Builder | Portfolio",
+    description: "Portfolio of Anurag Wankhede - a student who builds apps by directing AI. Real projects, live GitHub numbers, and links to the sites he has shipped.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Girish Lade Portfolio",
+        alt: "Anurag Wankhede Portfolio",
         type: "image/png",
       },
     ],
@@ -82,10 +78,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: "@girishlade",
-    creator: "@girishlade",
-    title: "Girish Lade — UX/UI Designer & Developer",
-    description: "UX/UI Designer & Developer obsessed with building stuff people actually use… for free.",
+    title: "Anurag Wankhede - App Builder",
+    description: "Student. Builds apps by directing AI. Public work on GitHub.",
     images: ["/og-image.png"],
   },
   facebook: {
@@ -98,20 +92,20 @@ export const metadata: Metadata = {
     },
     windows: {},
   },
-  archives: ["https://github.com/girishlade111"],
-  bookmarks: ["https://github.com/girishlade111"],
+  archives: [GITHUB_URL],
+  bookmarks: [GITHUB_URL],
   category: "Portfolio",
   classification: "Personal Website",
   other: {
     "og:type": "website",
-    "og:site_name": "Girish Lade Portfolio",
+    "og:site_name": "Anurag Wankhede Portfolio",
     "og:locale": "en_US",
     "geo.region": "IN",
     "geo.country": "IN",
-    "DC.title": "Girish Lade — UX/UI Designer & Developer",
-    "DC.creator": "Girish Lade",
-    "DC.publisher": "Girish Lade",
-    "DC.description": "Portfolio of Girish Balaso Lade - UX/UI Designer, AI Agent Builder, and Open Source Developer.",
+    "DC.title": "Anurag Wankhede - App Builder",
+    "DC.creator": "Anurag Wankhede",
+    "DC.publisher": "Anurag Wankhede",
+    "DC.description": "Portfolio of Anurag Wankhede - a student who builds apps by directing AI.",
   },
 };
 
