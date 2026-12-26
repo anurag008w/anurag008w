@@ -1,51 +1,29 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { InstagramIcon, LinkedinIcon, GithubIcon, MailIcon, UsersIcon, GlobeIcon } from "lucide-react";
-import { SiCodepen } from "react-icons/si";
+import { GithubIcon, PaletteIcon, HeartIcon, UsersIcon } from "lucide-react";
 
 const socialLinks = [
   {
-    name: "Instagram",
-    icon: InstagramIcon,
-    url: "https://www.instagram.com/girish_lade_/",
-    gradient: "from-purple-500 to-pink-500",
-    bgGradient: "hover:bg-gradient-to-br hover:from-purple-500/20 hover:to-pink-500/20"
-  },
-  {
-    name: "LinkedIn",
-    icon: LinkedinIcon,
-    url: "https://www.linkedin.com/in/girish-lade-075bba201/",
-    gradient: "from-blue-500 to-blue-600",
-    bgGradient: "hover:bg-gradient-to-br hover:from-blue-500/20 hover:to-blue-600/20"
-  },
-  {
     name: "GitHub",
     icon: GithubIcon,
-    url: "https://github.com/girishlade111",
+    url: "https://github.com/anurag008w",
     gradient: "from-primary to-accent",
     bgGradient: "hover:bg-gradient-to-br hover:from-primary/20 hover:to-accent/20"
   },
   {
-    name: "CodePen",
-    icon: SiCodepen,
-    url: "https://codepen.io/Girish-Lade-the-looper",
+    name: "Wallpaper Studio",
+    icon: PaletteIcon,
+    url: "https://anurag008w.github.io/likhawat-studio/",
     gradient: "from-emerald-500 to-teal-500",
     bgGradient: "hover:bg-gradient-to-br hover:from-emerald-500/20 hover:to-teal-500/20"
   },
   {
-    name: "Email",
-    icon: MailIcon,
-    url: "mailto:admin@ladestack.in",
-    gradient: "from-rose-500 to-red-500",
-    bgGradient: "hover:bg-gradient-to-br hover:from-rose-500/20 hover:to-red-500/20"
-  },
-  {
-    name: "Website",
-    icon: GlobeIcon,
-    url: "https://ladestack.in",
-    gradient: "from-violet-500 to-indigo-500",
-    bgGradient: "hover:bg-gradient-to-br hover:from-violet-500/20 hover:to-indigo-500/20"
+    name: "I Love You",
+    icon: HeartIcon,
+    url: "https://anurag008w.github.io/i-love-you/",
+    gradient: "from-purple-500 to-pink-500",
+    bgGradient: "hover:bg-gradient-to-br hover:from-purple-500/20 hover:to-pink-500/20"
   }
 ];
 
@@ -74,7 +52,7 @@ export const SocialSection = () => {
             Let's Connect
           </h2>
           <p className="text-lg text-secondary mb-12 max-w-3xl mx-auto leading-relaxed">
-            Feel free to reach out on any platform. I'm always open to interesting conversations and collaborations.
+            Find me on GitHub, or open something I built. Everything here is public.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 md:gap-5">
@@ -84,6 +62,8 @@ export const SocialSection = () => {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={social.name}
+                title={social.name}
                 initial={{ opacity: 0, scale: 0 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
@@ -99,6 +79,10 @@ export const SocialSection = () => {
               </motion.a>
             ))}
           </div>
+
+          <p className="mt-10 text-sm text-secondary">
+            More ways to reach me are on my GitHub profile.
+          </p>
         </motion.div>
       </div>
     </section>
