@@ -1,40 +1,31 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState, useMemo } from "react";
-import { GithubIcon, ArrowRightIcon, PlayIcon, ChevronDownIcon, Code2Icon, PaletteIcon, LightbulbIcon, RocketIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { GithubIcon, ArrowRightIcon, ChevronDownIcon, Code2Icon, PaletteIcon, LightbulbIcon, RocketIcon, GlobeIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
-const roles = ["UX/UI Designer", "AI Agent Builder", "Open Source Developer", "Startup Founder"];
+const GITHUB_USER = "anurag008w";
+const GITHUB_URL = "https://github.com/anurag008w";
+const AVATAR_URL = "https://avatars.githubusercontent.com/u/202967512?v=4";
+const STUDIO_URL = "https://anurag008w.github.io/likhawat-studio/";
+
+const roles = ["App Builder", "AI-Assisted Developer", "Student", "Open Source Tinkerer"];
 const roleColors = ["from-pink-500 to-rose-500", "from-violet-500 to-purple-500", "from-emerald-500 to-teal-500", "from-amber-500 to-orange-500"];
 
-const skills = [
-  { name: "React", level: 95 },
-  { name: "TypeScript", level: 90 },
-  { name: "Next.js", level: 88 },
-  { name: "Node.js", level: 82 },
-  { name: "Python", level: 75 },
-  { name: "AI/ML", level: 70 },
+const highlights = [
+  { icon: Code2Icon, title: "Built With AI", desc: "Idea, features and UI are mine; the code comes from models" },
+  { icon: PaletteIcon, title: "UI First", desc: "How it looks and feels gets decided before it gets built" },
+  { icon: LightbulbIcon, title: "Real Problems", desc: "Every project started as something I needed myself" },
+  { icon: RocketIcon, title: "Shipped Public", desc: "Finished and pushed to GitHub, not left sitting in a folder" },
 ];
 
-const highlights = [
-  { icon: Code2Icon, title: "Clean Code", desc: "Well-structured, maintainable code" },
-  { icon: PaletteIcon, title: "Beautiful UI", desc: "Pixel-perfect designs with attention to detail" },
-  { icon: LightbulbIcon, title: "Innovation", desc: "Creative solutions to complex problems" },
-  { icon: RocketIcon, title: "Performance", desc: "Optimized for speed and efficiency" },
-];
+type Stats = { repos: string; projects: string; commits: string; followers: string };
 
 export const HeroSection = () => {
   const [currentRole, setCurrentRole] = useState(0);
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((p) => (p >= 100 ? 0 : p + 2));
-    }, 50);
-    return () => clearInterval(interval);
-  }, []);
+  const [stats, setStats] = useState<Stats | null>(null);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -42,6 +33,59 @@ export const HeroSection = () => {
     }, 4000);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadStats = async () => {
+      try {
+        const since = new Date();
+        since.setFullYear(since.getFullYear() - 1);
+        const sinceDate = since.toISOString().split("T")[0];
+
+        const [userRes, reposRes, commitsRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${GITHUB_USER}`, {
+            headers: { Accept: "application/vnd.github.v3+json" },
+          }),
+          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100`, {
+            headers: { Accept: "application/vnd.github.v3+json" },
+          }),
+          fetch(
+            `https://api.github.com/search/commits?q=author:${GITHUB_USER}+author-date:>=${sinceDate}&per_page=1`,
+            { headers: { Accept: "application/vnd.github.cloak-preview+json" } }
+          ),
+        ]);
+
+        const user = userRes.ok ? await userRes.json() : null;
+        const repos = reposRes.ok ? await reposRes.json() : [];
+        const commits = commitsRes.ok ? await commitsRes.json() : null;
+        if (cancelled) return;
+
+        const list = Array.isArray(repos) ? repos : [];
+        setStats({
+          repos: user ? String(user.public_repos) : "…",
+          projects: String(list.filter((repo: { fork: boolean }) => !repo.fork).length),
+          commits:
+            commits && typeof commits.total_count === "number" ? String(commits.total_count) : "…",
+          followers: user ? String(user.followers) : "…",
+        });
+      } catch {
+        // Leave the numbers as dashes rather than showing a guess.
+      }
+    };
+
+    loadStats();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const statCards = [
+    { value: stats?.repos ?? "…", label: "Public Repositories", color: "text-blue-400" },
+    { value: stats?.projects ?? "…", label: "Projects Built", color: "text-emerald-400" },
+    { value: stats?.commits ?? "…", label: "Commits (Last Year)", color: "text-yellow-400" },
+    { value: stats?.followers ?? "…", label: "Followers", color: "text-violet-400" },
+  ];
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-zinc-950">
@@ -91,7 +135,7 @@ export const HeroSection = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
               </motion.span>
-              <span className="text-sm font-medium text-secondary">Open for Opportunities</span>
+              <span className="text-sm font-medium text-secondary">Building in public</span>
             </div>
           </motion.div>
 
@@ -104,8 +148,14 @@ export const HeroSection = () => {
             <div className="relative w-28 h-28 md:w-36 md:h-36">
               <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary via-accent to-violet-500 animate-spin" style={{ animationDuration: "8s" }} />
               <div className="absolute inset-[4px] md:inset-[6px] rounded-full bg-zinc-950" />
-              <div className="absolute inset-[12px] md:inset-[16px] rounded-full bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center">
-                <GithubIcon size={48} className="text-primary" />
+              <div className="absolute inset-[10px] md:inset-[14px] rounded-full overflow-hidden bg-gradient-to-br from-zinc-800 to-zinc-900">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={AVATAR_URL}
+                  alt="Anurag Wankhede"
+                  className="w-full h-full object-cover"
+                  loading="eager"
+                />
               </div>
             </div>
           </motion.div>
@@ -116,8 +166,8 @@ export const HeroSection = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6"
           >
-            <span className="text-foreground">Girish</span>
-            <span className="gradient-text"> Balaso Lade</span>
+            <span className="text-foreground">Anurag</span>
+            <span className="gradient-text"> Wankhede</span>
           </motion.h1>
 
           <motion.div
@@ -149,8 +199,9 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-lg text-muted-foreground mb-10 max-w-2xl leading-relaxed"
           >
-            Building tools people actually use… for free. Passionate about open source, 
-            AI innovation, and crafting beautiful digital experiences.
+            I build apps by directing AI. The idea, the features and the interface are mine,
+            the code comes from models. Mostly study tools and small experiments, and all of
+            it is public here.
           </motion.p>
 
           <motion.div
@@ -166,14 +217,15 @@ export const HeroSection = () => {
               </a>
             </Button>
             <Button size="lg" variant="outline" className="h-14 px-8 rounded-xl border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10">
-              <a href="https://github.com/girishlade111" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                 <GithubIcon size={18} />
                 <span className="font-semibold">GitHub</span>
               </a>
             </Button>
             <Button size="lg" variant="outline" className="h-14 px-8 rounded-xl border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10">
-              <a href="mailto:admin@ladestack.in" className="flex items-center gap-2">
-                <span className="font-semibold">Contact</span>
+              <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                <GlobeIcon size={18} />
+                <span className="font-semibold">Wallpaper Studio</span>
               </a>
             </Button>
           </motion.div>
@@ -184,12 +236,7 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.6 }}
             className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-3xl mb-16"
           >
-            {[
-              { value: "600+", label: "Repositories", color: "text-blue-400" },
-              { value: "3.8K+", label: "Commits", color: "text-emerald-400" },
-              { value: "588", label: "Stars", color: "text-yellow-400" },
-              { value: "2.5K+", label: "Downloads", color: "text-violet-400" },
-            ].map((stat, i) => (
+            {statCards.map((stat, i) => (
               <motion.div
                 key={stat.label}
                 initial={{ opacity: 0, y: 20 }}
