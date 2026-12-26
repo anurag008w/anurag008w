@@ -1,15 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { HeartIcon, GithubIcon, LinkedinIcon, InstagramIcon, MailIcon, ArrowUpIcon, Code2Icon, SparklesIcon } from "lucide-react";
-import { SiCodepen } from "react-icons/si";
+import { HeartIcon, GithubIcon, PaletteIcon, ArrowUpIcon, Code2Icon, SparklesIcon } from "lucide-react";
+
+const GITHUB_URL = "https://github.com/anurag008w";
 
 const socialLinks = [
-  { name: "GitHub", icon: GithubIcon, url: "https://github.com/girishlade111", gradient: "hover:bg-primary/20" },
-  { name: "LinkedIn", icon: LinkedinIcon, url: "https://www.linkedin.com/in/girish-lade-075bba201/", gradient: "hover:bg-blue-500/20" },
-  { name: "Instagram", icon: InstagramIcon, url: "https://www.instagram.com/girish_lade_/", gradient: "hover:bg-pink-500/20" },
-  { name: "CodePen", icon: SiCodepen, url: "https://codepen.io/Girish-Lade-the-looper", gradient: "hover:bg-emerald-500/20" },
-  { name: "Email", icon: MailIcon, url: "mailto:admin@ladestack.in", gradient: "hover:bg-rose-500/20" },
+  { name: "GitHub", icon: GithubIcon, url: GITHUB_URL, gradient: "hover:bg-primary/20" },
+  { name: "Wallpaper Studio", icon: PaletteIcon, url: "https://anurag008w.github.io/likhawat-studio/", gradient: "hover:bg-emerald-500/20" },
+  { name: "I Love You", icon: HeartIcon, url: "https://anurag008w.github.io/i-love-you/", gradient: "hover:bg-pink-500/20" },
 ];
 
 const quickLinks = [
@@ -46,14 +45,14 @@ export const Footer = () => {
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
                 <SparklesIcon size={20} className="text-white" />
               </div>
-              <span className="text-xl font-bold gradient-text">Girish Lade</span>
+              <span className="text-xl font-bold gradient-text">Anurag Wankhede</span>
             </div>
             <p className="text-secondary text-sm leading-relaxed mb-6">
-              UX/UI Designer & Developer obsessed with building tools people actually use… for free.
+              Student. Builds apps by directing AI. Everything I make goes public on GitHub.
             </p>
             <div className="flex items-center gap-2 text-sm text-secondary">
               <Code2Icon size={16} className="text-primary" />
-              <span>Designed & Built with passion</span>
+              <span>Idea, design and build direction are mine</span>
             </div>
           </motion.div>
 
@@ -86,13 +85,15 @@ export const Footer = () => {
             className="text-center md:text-right"
           >
             <h3 className="text-lg font-semibold mb-4">Get In Touch</h3>
-            <p className="text-secondary text-sm mb-4">Have a project in mind? Let's connect!</p>
+            <p className="text-secondary text-sm mb-4">GitHub is the easiest way to reach me.</p>
             <a
-              href="mailto:admin@ladestack.in"
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-primary to-accent text-white font-medium hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 hover:scale-105"
             >
-              <MailIcon size={18} />
-              <span>Say Hello</span>
+              <GithubIcon size={18} />
+              <span>Say Hello on GitHub</span>
             </a>
           </motion.div>
         </div>
@@ -108,7 +109,7 @@ export const Footer = () => {
             className="order-2 md:order-1"
           >
             <p className="text-secondary text-sm flex items-center gap-2">
-              <span>© {currentYear} Lade Stack</span>
+              <span>© {currentYear} Anurag Wankhede</span>
               <span className="text-white/20">•</span>
               <span>All rights reserved</span>
             </p>
@@ -127,6 +128,8 @@ export const Footer = () => {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={social.name}
+                title={social.name}
                 initial={{ opacity: 0, scale: 0 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
@@ -149,7 +152,7 @@ export const Footer = () => {
             <p className="text-muted-foreground text-xs flex items-center gap-2">
               <span>Built with</span>
               <HeartIcon size={12} className="text-rose-400 fill-rose-400 animate-pulse" />
-              <span>using Next.js</span>
+              <span>Next.js and AI</span>
             </p>
           </motion.div>
         </div>
