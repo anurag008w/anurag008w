@@ -24,67 +24,69 @@ interface GithubRepo {
   html_url: string;
 }
 
+const GITHUB_USER = "anurag008w";
+
 const projectRepos = [
-  "AetherCanvas",
-  "Synergy-Flow",
-  "GB-Coder-Public-Beta",
-  "Lade-Studio",
-  "Lade-Stack-AI-Dev-Hub",
-  "Artify"
+  "levelup",
+  "likhawat-studio",
+  "human-os-protocol",
+  "birthdayverse",
+  "pcm-voice-notes",
+  "i-love-you"
 ];
 
+// Real values only. This list is a snapshot of the same public repositories the
+// page fetches live, so the page never shows a made-up project or a fake star count.
 const fallbackProjects: Project[] = [
   {
-    name: "AetherCanvas",
-    description: "A powerful AI-driven design tool for creating stunning visuals and graphics with ease.",
-    tags: ["TypeScript", "Next.js", "AI", "Canvas API"],
+    name: "levelup",
+    description: "levelup - JEE 2027 habit curriculum Android app (React + Capacitor)",
+    tags: ["TypeScript"],
     stars: 0,
-    forks: 0,
-    url: "https://github.com/girishlade111/AetherCanvas",
-    liveUrl: "https://aethercanvas.vercel.app"
+    forks: 1,
+    url: "https://github.com/anurag008w/levelup"
   },
   {
-    name: "Synergy-Flow",
-    description: "Collaborative workflow management platform with real-time synchronization and team features.",
-    tags: ["React", "Node.js", "WebSocket", "PostgreSQL"],
+    name: "likhawat-studio",
+    description: "Likhawat Wallpaper Studio - static wallpaper editor",
+    tags: ["JavaScript"],
     stars: 0,
     forks: 0,
-    url: "https://github.com/girishlade111/Synergy-Flow",
-    liveUrl: "https://synergy-flow.vercel.app"
+    url: "https://github.com/anurag008w/likhawat-studio",
+    liveUrl: "https://anurag008w.github.io/likhawat-studio/"
   },
   {
-    name: "GB-Coder Public Beta",
-    description: "An intelligent code editor with AI-powered suggestions and syntax highlighting.",
-    tags: ["TypeScript", "Monaco Editor", "AI", "Electron"],
+    name: "human-os-protocol",
+    description: "Human OS - Daily Protocol tracker (L + Light mindset) for JEE prep. Capacitor mobile app.",
+    tags: ["JavaScript"],
     stars: 0,
     forks: 0,
-    url: "https://github.com/girishlade111/GB-Coder-Public-Beta"
+    url: "https://github.com/anurag008w/human-os-protocol"
   },
   {
-    name: "Lade-Studio",
-    description: "Creative studio suite for designers and developers with integrated tools and plugins.",
-    tags: ["Next.js", "Tailwind CSS", "Framer Motion"],
+    name: "birthdayverse",
+    description: "Personalized interactive birthday experience application with dedicated GitHub persistence engine and 80+ templates.",
+    tags: ["TypeScript"],
     stars: 0,
     forks: 0,
-    url: "https://github.com/girishlade111/Lade-Studio",
-    liveUrl: "https://lade-studio.vercel.app"
+    url: "https://github.com/anurag008w/birthdayverse"
   },
   {
-    name: "Lade-Stack-AI-Dev-Hub",
-    description: "AI development hub with pre-built templates, models, and deployment pipelines.",
-    tags: ["Python", "TensorFlow", "Docker", "FastAPI"],
+    name: "pcm-voice-notes",
+    description: "PCM 11th & 12th voice notes with formulas - Board+CET+JEE",
+    tags: ["HTML"],
     stars: 0,
     forks: 0,
-    url: "https://github.com/girishlade111/Lade-Stack-AI-Dev-Hub"
+    url: "https://github.com/anurag008w/pcm-voice-notes"
   },
   {
-    name: "Artify",
-    description: "Transform your photos into art with AI-powered filters and creative effects.",
-    tags: ["React", "TensorFlow.js", "Canvas", "WebGL"],
+    name: "i-love-you",
+    description: "A portrait of a face drawn in the words I love you in 107 languages",
+    tags: ["HTML"],
     stars: 0,
     forks: 0,
-    url: "https://github.com/girishlade111/Artify",
-    liveUrl: "https://artify-demo.vercel.app"
+    url: "https://github.com/anurag008w/i-love-you",
+    liveUrl: "https://anurag008w.github.io/i-love-you/"
   }
 ];
 
@@ -103,7 +105,7 @@ export const ProjectsSection = () => {
       // (no server-side /api proxy — this repo builds with output:"export").
       const repoDataPromises = projectRepos.map(async (repoName) => {
         const response = await fetch(
-          `https://api.github.com/repos/girishlade111/${repoName.trim()}`,
+          `https://api.github.com/repos/${GITHUB_USER}/${repoName.trim()}`,
           { headers: { Accept: "application/vnd.github.v3+json" } }
         );
         if (!response.ok) return null;
