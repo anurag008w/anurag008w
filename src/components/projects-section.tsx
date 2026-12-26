@@ -207,10 +207,10 @@ export const ProjectsSection = () => {
             <span>Featured Work</span>
           </motion.div>
           <h2 className="text-4xl md:text-5xl font-bold mb-6 gradient-text">
-            Pinned Projects
+            Selected Projects
           </h2>
           <p className="text-lg text-secondary max-w-3xl mx-auto">
-            A showcase of my most notable open-source contributions and personal projects.
+            Six of my public repositories, read live from the GitHub API: description, language, stars and forks.
           </p>
         </motion.div>
 
