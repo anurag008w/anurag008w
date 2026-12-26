@@ -50,7 +50,7 @@ export const ContributionsSection = () => {
           {mounted && (
             <div className="flex justify-center min-w-[700px]">
               <GitHubCalendar
-                username="girishlade111"
+                username="anurag008w"
                 colorScheme="dark"
                 blockSize={14}
                 blockMargin={5}
