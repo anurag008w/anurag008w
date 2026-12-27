@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Rebuild nightly so the GitHub numbers baked into the page stay current.
+    - cron: "0 4 * * *"
 
 permissions:
   contents: read
@@ -26,10 +29,13 @@ jobs:
         with:
           node-version: 22
 
+      - name: Refresh GitHub numbers into the build
+        run: node scripts/refresh-snapshot.mjs
+
       - name: Prepare build for project Pages hosting
         run: |
           sed -i '1i export const dynamic = "force-static";' src/app/robots.ts src/app/sitemap.ts
-          sed -i 's|const nextConfig: NextConfig = {|const nextConfig: NextConfig = {\n  basePath: "/portfolio",\n  assetPrefix: "/portfolio",|' next.config.ts
+          sed -i 's|const nextConfig: NextConfig = {|const nextConfig: NextConfig = {\n  basePath: "/anurag008w",\n  assetPrefix: "/anurag008w",|' next.config.ts
 
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
