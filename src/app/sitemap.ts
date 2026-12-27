@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const BASE_URL = "https://anurag008w.github.io/portfolio";
+const BASE_URL = "https://anurag008w.github.io/anurag008w";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes: MetadataRoute.Sitemap = [
