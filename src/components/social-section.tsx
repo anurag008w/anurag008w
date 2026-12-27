@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GithubIcon, PaletteIcon, HeartIcon, UsersIcon } from "lucide-react";
+import { GithubIcon, HeartIcon, UsersIcon } from "lucide-react";
 
 const socialLinks = [
   {
@@ -10,13 +10,6 @@ const socialLinks = [
     url: "https://github.com/anurag008w",
     gradient: "from-primary to-accent",
     bgGradient: "hover:bg-gradient-to-br hover:from-primary/20 hover:to-accent/20"
-  },
-  {
-    name: "Wallpaper Studio",
-    icon: PaletteIcon,
-    url: "https://anurag008w.github.io/likhawat-studio/",
-    gradient: "from-emerald-500 to-teal-500",
-    bgGradient: "hover:bg-gradient-to-br hover:from-emerald-500/20 hover:to-teal-500/20"
   },
   {
     name: "I Love You",
