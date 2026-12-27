@@ -2,14 +2,13 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import { GithubIcon, ArrowRightIcon, ChevronDownIcon, Code2Icon, PaletteIcon, LightbulbIcon, RocketIcon, GlobeIcon } from "lucide-react";
+import { GithubIcon, ArrowRightIcon, ChevronDownIcon, Code2Icon, PaletteIcon, LightbulbIcon, RocketIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import snapshot from "@/data/github-snapshot.json";
 
 const GITHUB_URL = "https://github.com/anurag008w";
 const AVATAR_URL = "https://avatars.githubusercontent.com/u/202967512?v=4";
-const STUDIO_URL = "https://anurag008w.github.io/likhawat-studio/";
 
 const roles = ["App Builder", "AI-Assisted Developer", "Student", "Open Source Tinkerer"];
 const roleColors = ["from-pink-500 to-rose-500", "from-violet-500 to-purple-500", "from-emerald-500 to-teal-500", "from-amber-500 to-orange-500"];
@@ -175,12 +174,6 @@ export const HeroSection = () => {
               <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                 <GithubIcon size={18} />
                 <span className="font-semibold">GitHub</span>
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" className="h-12 md:h-14 px-6 md:px-8 rounded-xl border-white/10 bg-white/5 backdrop-blur-sm hover:bg-white/10">
-              <a href={STUDIO_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
-                <GlobeIcon size={18} />
-                <span className="font-semibold">Wallpaper Studio</span>
               </a>
             </Button>
           </motion.div>
