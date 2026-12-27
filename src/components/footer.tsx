@@ -1,13 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { HeartIcon, GithubIcon, PaletteIcon, ArrowUpIcon, Code2Icon, SparklesIcon } from "lucide-react";
+import { HeartIcon, GithubIcon, ArrowUpIcon, Code2Icon, SparklesIcon } from "lucide-react";
 
 const GITHUB_URL = "https://github.com/anurag008w";
 
 const socialLinks = [
   { name: "GitHub", icon: GithubIcon, url: GITHUB_URL, gradient: "hover:bg-primary/20" },
-  { name: "Wallpaper Studio", icon: PaletteIcon, url: "https://anurag008w.github.io/likhawat-studio/", gradient: "hover:bg-emerald-500/20" },
   { name: "I Love You", icon: HeartIcon, url: "https://anurag008w.github.io/i-love-you/", gradient: "hover:bg-pink-500/20" },
 ];
 
