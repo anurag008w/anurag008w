@@ -2,8 +2,8 @@
 
 Personal portfolio: hero with live GitHub numbers, a projects grid read from the GitHub API, and a contribution heatmap.
 
-- Live: https://anurag008w.github.io/portfolio/
-- Repo: https://github.com/anurag008w/portfolio
+- Live: https://anurag008w.github.io/anurag008w/
+- Repo: https://github.com/anurag008w/anurag008w
 - GitHub: https://github.com/anurag008w
 
 ## What it shows
