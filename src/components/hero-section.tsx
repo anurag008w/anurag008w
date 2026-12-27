@@ -8,7 +8,9 @@ import { Card } from "@/components/ui/card";
 import snapshot from "@/data/github-snapshot.json";
 
 const GITHUB_URL = "https://github.com/anurag008w";
-const AVATAR_URL = "https://avatars.githubusercontent.com/u/202967512?v=4";
+// His own photo, stored in the repo at public/avatar.jpg. The path is relative so
+// it resolves both in local dev (/) and under the Pages basePath (/anurag008w/).
+const AVATAR_SRC = "avatar.jpg";
 
 const roles = ["App Builder", "AI-Assisted Developer", "Student", "Open Source Tinkerer"];
 const roleColors = ["from-pink-500 to-rose-500", "from-violet-500 to-purple-500", "from-emerald-500 to-teal-500", "from-amber-500 to-orange-500"];
@@ -105,10 +107,13 @@ export const HeroSection = () => {
               <div className="absolute inset-[10px] md:inset-[14px] rounded-full overflow-hidden bg-gradient-to-br from-zinc-800 to-zinc-900">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={AVATAR_URL}
+                  src={AVATAR_SRC}
                   alt="Anurag Wankhede"
+                  width={512}
+                  height={512}
                   className="w-full h-full object-cover"
                   loading="eager"
+                  decoding="async"
                 />
               </div>
             </div>
