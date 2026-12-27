@@ -90,7 +90,7 @@ export const ProjectsSection = () => {
             Selected Projects
           </h2>
           <p className="text-lg text-secondary max-w-3xl mx-auto">
-            Six of my public repositories, read live from the GitHub API: description, language, stars and forks.
+            Six of my public repositories with their real description, language, stars and forks, refreshed from the GitHub API every day.
           </p>
         </motion.div>
 
