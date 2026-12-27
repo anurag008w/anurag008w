@@ -16,7 +16,6 @@ interface Project {
 }
 
 const liveUrls: Record<string, string> = {
-  "likhawat-studio": "https://anurag008w.github.io/likhawat-studio/",
   "i-love-you": "https://anurag008w.github.io/i-love-you/",
 };
 
