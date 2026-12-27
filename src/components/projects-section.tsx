@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLinkIcon, StarIcon, GitForkIcon, Loader2Icon, GlobeIcon, XIcon, AlertCircleIcon, RefreshCwIcon, FolderOpenIcon } from "lucide-react";
-import { useEffect, useState, useMemo } from "react";
+import { ExternalLinkIcon, StarIcon, GitForkIcon, GlobeIcon, XIcon, FolderOpenIcon } from "lucide-react";
+import { useMemo, useState } from "react";
+import snapshot from "@/data/github-snapshot.json";
 
 interface Project {
   name: string;
@@ -14,148 +15,27 @@ interface Project {
   liveUrl?: string;
 }
 
-interface GithubRepo {
-  name: string;
-  description: string;
-  stars: number;
-  forks: number;
-  language: string;
-  topics: string[];
-  html_url: string;
-}
+const liveUrls: Record<string, string> = {
+  "likhawat-studio": "https://anurag008w.github.io/likhawat-studio/",
+  "i-love-you": "https://anurag008w.github.io/i-love-you/",
+};
 
-const GITHUB_USER = "anurag008w";
-
-const projectRepos = [
-  "levelup",
-  "likhawat-studio",
-  "human-os-protocol",
-  "birthdayverse",
-  "pcm-voice-notes",
-  "i-love-you"
-];
-
-// Real values only. This list is a snapshot of the same public repositories the
-// page fetches live, so the page never shows a made-up project or a fake star count.
-const fallbackProjects: Project[] = [
-  {
-    name: "levelup",
-    description: "levelup - JEE 2027 habit curriculum Android app (React + Capacitor)",
-    tags: ["TypeScript"],
-    stars: 0,
-    forks: 1,
-    url: "https://github.com/anurag008w/levelup"
-  },
-  {
-    name: "likhawat-studio",
-    description: "Likhawat Wallpaper Studio - static wallpaper editor",
-    tags: ["JavaScript"],
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/anurag008w/likhawat-studio",
-    liveUrl: "https://anurag008w.github.io/likhawat-studio/"
-  },
-  {
-    name: "human-os-protocol",
-    description: "Human OS - Daily Protocol tracker (L + Light mindset) for JEE prep. Capacitor mobile app.",
-    tags: ["JavaScript"],
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/anurag008w/human-os-protocol"
-  },
-  {
-    name: "birthdayverse",
-    description: "Personalized interactive birthday experience application with dedicated GitHub persistence engine and 80+ templates.",
-    tags: ["TypeScript"],
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/anurag008w/birthdayverse"
-  },
-  {
-    name: "pcm-voice-notes",
-    description: "PCM 11th & 12th voice notes with formulas - Board+CET+JEE",
-    tags: ["HTML"],
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/anurag008w/pcm-voice-notes"
-  },
-  {
-    name: "i-love-you",
-    description: "A portrait of a face drawn in the words I love you in 107 languages",
-    tags: ["HTML"],
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/anurag008w/i-love-you",
-    liveUrl: "https://anurag008w.github.io/i-love-you/"
-  }
-];
+// Baked from the GitHub API at build time (see .github/workflows/deploy.yml).
+// There is no client-side fetch here, so a blocked or rate-limited API cannot
+// empty this section or swap it for anything that is not his.
+const bakedProjects: Project[] = snapshot.reposSnapshot.map((repo) => ({
+  name: repo.name,
+  description: repo.description,
+  tags: repo.topics.length > 0 ? repo.topics : [repo.language].filter(Boolean),
+  stars: repo.stars,
+  forks: repo.forks,
+  url: repo.url,
+  liveUrl: liveUrls[repo.name],
+}));
 
 export const ProjectsSection = () => {
-  const [projects, setProjects] = useState<Project[]>(fallbackProjects);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-
-  const fetchRepoData = async () => {
-    setIsLoading(true);
-    setError(null);
-
-    try {
-      // Static-site friendly: query the public GitHub API directly
-      // (no server-side /api proxy — this repo builds with output:"export").
-      const repoDataPromises = projectRepos.map(async (repoName) => {
-        const response = await fetch(
-          `https://api.github.com/repos/${GITHUB_USER}/${repoName.trim()}`,
-          { headers: { Accept: "application/vnd.github.v3+json" } }
-        );
-        if (!response.ok) return null;
-        const data = await response.json();
-        return {
-          name: data.name,
-          description: data.description,
-          stars: data.stargazers_count,
-          forks: data.forks_count,
-          language: data.language,
-          topics: data.topics || [],
-          html_url: data.html_url,
-          updated_at: data.updated_at,
-        } as GithubRepo;
-      });
-
-      const repos = (await Promise.all(repoDataPromises)).filter(
-        (repo): repo is GithubRepo => repo !== null
-      );
-
-      if (repos.length > 0) {
-        const updatedProjects = repos.map((repo: GithubRepo) => {
-          const fallbackProject = fallbackProjects.find(p => p.name === repo.name);
-          return {
-            name: repo.name,
-            description: repo.description || fallbackProject?.description || "No description available",
-            tags: repo.topics.length > 0 ? repo.topics.slice(0, 4) : [repo.language].filter(Boolean),
-            stars: repo.stars,
-            forks: repo.forks,
-            url: repo.html_url,
-            liveUrl: fallbackProject?.liveUrl
-          };
-        });
-        setProjects(updatedProjects);
-      } else {
-        throw new Error("No repository data received. Showing fallback project data.");
-      }
-    } catch (error) {
-      console.error("Error fetching GitHub data:", error);
-      const errorMessage = error instanceof Error ? error.message : "Unable to fetch live project data from GitHub.";
-      setError(errorMessage);
-      setProjects(fallbackProjects);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchRepoData();
-  }, []);
+  const projects = bakedProjects;
 
   const allTags = useMemo(() => {
     const tagsSet = new Set<string>();
@@ -214,34 +94,7 @@ export const ProjectsSection = () => {
           </p>
         </motion.div>
 
-        {error && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8 p-4 rounded-xl bg-destructive/10 border border-destructive/20 flex items-start gap-3"
-          >
-            <AlertCircleIcon className="w-5 h-5 text-destructive flex-shrink-0 mt-0.5" />
-            <div className="flex-1">
-              <p className="text-sm text-foreground">{error}</p>
-            </div>
-            <button
-              onClick={fetchRepoData}
-              disabled={isLoading}
-              className="flex items-center gap-2 text-sm px-3 py-1.5 rounded-md bg-destructive/20 hover:bg-destructive/30 text-foreground transition-colors disabled:opacity-50"
-            >
-              <RefreshCwIcon size={14} className={isLoading ? "animate-spin" : ""} />
-              Retry
-            </button>
-            <button
-              onClick={() => setError(null)}
-              className="text-secondary hover:text-foreground transition-colors"
-            >
-              <XIcon size={18} />
-            </button>
-          </motion.div>
-        )}
-
-        {!isLoading && allTags.length > 0 && (
+        {allTags.length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -281,11 +134,7 @@ export const ProjectsSection = () => {
           </motion.div>
         )}
 
-        {isLoading ? (
-          <div className="flex items-center justify-center py-20">
-            <Loader2Icon className="w-8 h-8 animate-spin text-primary" />
-          </div>
-        ) : filteredProjects.length === 0 ? (
+        {filteredProjects.length === 0 ? (
           <div className="text-center py-20">
             <p className="text-lg text-secondary">No projects found matching the selected filters.</p>
             <button onClick={clearFilters} className="mt-4 text-primary hover:underline">Clear all filters</button>
