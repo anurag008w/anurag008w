@@ -47,8 +47,8 @@ export const AboutSection = () => {
           <p className="text-lg text-secondary max-w-3xl mx-auto leading-relaxed">
             I'm <span className="text-primary font-semibold">Anurag Wankhede</span>, a Class 12 student
             from Maharashtra who builds apps by directing AI. The idea, the features and the interface
-            are mine, the code comes from models. I build the tools I need first: study planners, a
-            wallpaper studio, small web experiments. All of it public on GitHub.
+            are mine, the code comes from models. I build the tools I need first: study planners and
+            small web experiments. All of it public on GitHub.
           </p>
         </motion.div>
 
