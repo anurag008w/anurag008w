@@ -8,11 +8,11 @@ Personal portfolio: hero with live GitHub numbers, a projects grid read from the
 
 ## What it shows
 
-- **Hero**: name, avatar and four numbers (public repositories, projects built, commits in the last year, followers), all fetched live from the GitHub API for `anurag008w`.
-- **About**: six tiles — repositories, projects built, commits in the last year, stars earned, followers, following. Live, same API.
-- **Projects**: reads real repository data (description, language, stars, forks) for six of my public repos. The static list in `projects-section.tsx` is a snapshot of the same repos, so a failed fetch never turns into invented projects.
+- **Hero**: name, avatar and four numbers (public repositories, projects built, commits in the last year, followers) for `anurag008w`, baked into the page at build time from the GitHub API and refreshed by the nightly rebuild.
+- **About**: six tiles — repositories, projects built, commits in the last year, stars earned, followers, following. Same build-time snapshot.
+- **Projects**: real repository data (description, language, stars, forks) for a handful of my public repos, read from the same snapshot. Nothing is fetched in the browser, so a failed or rate-limited API never turns into invented projects or empty cards.
 - **Contributions**: `react-github-calendar` heatmap for `anurag008w`.
-- **Links**: GitHub and the two sites I have live on GitHub Pages.
+- **Links**: GitHub and the other site I have live on GitHub Pages.
 
 Nothing on the page is a placeholder: no invented employer, job title, star count or download number.
 
