@@ -1,0 +1,66 @@
+{
+  "generatedAt": "2026-12-27T10:55:46.764Z",
+  "user": "anurag008w",
+  "repos": 33,
+  "projects": 27,
+  "commitsLastYear": 1808,
+  "stars": 0,
+  "followers": 1,
+  "following": 1,
+  "reposSnapshot": [
+    {
+      "name": "levelup",
+      "description": "levelup — JEE 2027 habit curriculum Android app (React + Capacitor)",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 1,
+      "url": "https://github.com/anurag008w/levelup"
+    },
+    {
+      "name": "likhawat-studio",
+      "description": "Likhawat Wallpaper Studio - static wallpaper editor",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/anurag008w/likhawat-studio"
+    },
+    {
+      "name": "human-os-protocol",
+      "description": "Human OS - Daily Protocol tracker (L + Light mindset) for JEE prep. Capacitor mobile app.",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/anurag008w/human-os-protocol"
+    },
+    {
+      "name": "birthdayverse",
+      "description": "Personalized interactive birthday experience application with dedicated GitHub persistence engine and 80+ templates.",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/anurag008w/birthdayverse"
+    },
+    {
+      "name": "pcm-voice-notes",
+      "description": "PCM 11th & 12th voice notes with formulas - Board+CET+JEE",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/anurag008w/pcm-voice-notes"
+    },
+    {
+      "name": "i-love-you",
+      "description": "A portrait of a face drawn in the words I love you in 107 languages",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/anurag008w/i-love-you"
+    }
+  ]
+}
