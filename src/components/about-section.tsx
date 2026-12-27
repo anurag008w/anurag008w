@@ -2,82 +2,23 @@
 
 import { motion } from "framer-motion";
 import { StarIcon, GitCommitIcon, FolderGit2Icon, ActivityIcon, TrendingUpIcon, UsersIcon, UserPlusIcon, LayersIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import snapshot from "@/data/github-snapshot.json";
 
-const GITHUB_USER = "anurag008w";
+const GITHUB_USER = snapshot.user;
 
-interface GithubNumbers {
-  stars: number;
-  commits: number;
-  repos: number;
-  projects: number;
-  followers: number;
-  following: number;
-}
+// Baked in at build time from the GitHub API (refreshed by the deploy workflow
+// before every build, including the nightly rebuild). No client-side fetch, so
+// a blocked or rate-limited API can never leave a tile blank on a phone.
+const show = (value: number): string => value.toLocaleString("en-IN");
 
 export const AboutSection = () => {
-  const [numbers, setNumbers] = useState<GithubNumbers | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadNumbers = async () => {
-      try {
-        const oneYearAgo = new Date();
-        oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-        const dateQuery = oneYearAgo.toISOString().split("T")[0];
-
-        const [userRes, reposRes, commitsRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${GITHUB_USER}`, {
-            headers: { Accept: "application/vnd.github.v3+json" },
-          }),
-          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100`, {
-            headers: { Accept: "application/vnd.github.v3+json" },
-          }),
-          fetch(
-            `https://api.github.com/search/commits?q=author:${GITHUB_USER}+author-date:>=${dateQuery}&per_page=1`,
-            { headers: { Accept: "application/vnd.github.cloak-preview+json" } }
-          ),
-        ]);
-
-        const user = userRes.ok ? await userRes.json() : null;
-        const repos = reposRes.ok ? await reposRes.json() : [];
-        const commits = commitsRes.ok ? await commitsRes.json() : null;
-        if (cancelled) return;
-
-        const list = Array.isArray(repos) ? repos : [];
-        setNumbers({
-          stars: list.reduce(
-            (sum: number, repo: { stargazers_count: number }) => sum + (repo.stargazers_count || 0),
-            0
-          ),
-          commits: commits && typeof commits.total_count === "number" ? commits.total_count : 0,
-          repos: user && typeof user.public_repos === "number" ? user.public_repos : list.length,
-          projects: list.filter((repo: { fork: boolean }) => !repo.fork).length,
-          followers: user && typeof user.followers === "number" ? user.followers : 0,
-          following: user && typeof user.following === "number" ? user.following : 0,
-        });
-      } catch {
-        // Leave the tiles showing dots rather than a made-up number.
-      }
-    };
-
-    loadNumbers();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const show = (value: number | undefined): string =>
-    typeof value === "number" ? value.toLocaleString("en-IN") : "…";
-
   const stats = [
-    { icon: FolderGit2Icon, label: "Public Repositories", value: show(numbers?.repos), color: "text-blue-400", bg: "bg-blue-400/10" },
-    { icon: LayersIcon, label: "Projects Built", value: show(numbers?.projects), color: "text-cyan-400", bg: "bg-cyan-400/10" },
-    { icon: GitCommitIcon, label: "Commits (Last Year)", value: show(numbers?.commits), color: "text-emerald-400", bg: "bg-emerald-400/10" },
-    { icon: StarIcon, label: "Stars Earned", value: show(numbers?.stars), color: "text-yellow-400", bg: "bg-yellow-400/10" },
-    { icon: UsersIcon, label: "Followers", value: show(numbers?.followers), color: "text-violet-400", bg: "bg-violet-400/10" },
-    { icon: UserPlusIcon, label: "Following", value: show(numbers?.following), color: "text-rose-400", bg: "bg-rose-400/10" },
+    { icon: FolderGit2Icon, label: "Public Repositories", value: show(snapshot.repos), color: "text-blue-400", bg: "bg-blue-400/10" },
+    { icon: LayersIcon, label: "Projects Built", value: show(snapshot.projects), color: "text-cyan-400", bg: "bg-cyan-400/10" },
+    { icon: GitCommitIcon, label: "Commits (Last Year)", value: show(snapshot.commitsLastYear), color: "text-emerald-400", bg: "bg-emerald-400/10" },
+    { icon: StarIcon, label: "Stars Earned", value: show(snapshot.stars), color: "text-yellow-400", bg: "bg-yellow-400/10" },
+    { icon: UsersIcon, label: "Followers", value: show(snapshot.followers), color: "text-violet-400", bg: "bg-violet-400/10" },
+    { icon: UserPlusIcon, label: "Following", value: show(snapshot.following), color: "text-rose-400", bg: "bg-rose-400/10" },
   ];
 
   return (
@@ -143,7 +84,7 @@ export const AboutSection = () => {
           className="mt-10 flex items-center justify-center gap-2 text-sm text-secondary"
         >
           <ActivityIcon size={16} className="text-primary" />
-          <span>All numbers above are read live from the GitHub API for @{GITHUB_USER}.</span>
+          <span>Numbers come from the GitHub API for @{GITHUB_USER}, baked into the page at build time and refreshed daily.</span>
         </motion.div>
       </div>
     </section>
