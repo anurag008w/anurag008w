@@ -2,8 +2,8 @@
 
 Personal portfolio: hero with live GitHub numbers, a projects grid read from the GitHub API, and a contribution heatmap.
 
-- Live: https://anurag008w.github.io/github-portfolio-template/
-- Repo: https://github.com/anurag008w/github-portfolio-template
+- Live: https://anurag008w.github.io/portfolio/
+- Repo: https://github.com/anurag008w/portfolio
 - GitHub: https://github.com/anurag008w
 
 ## What it shows
@@ -42,8 +42,6 @@ GitHub Pages, deployed by GitHub Actions on every push to `main`
 `assetPrefix` the project-page URL needs, and the `force-static` export that
 `robots.ts` and `sitemap.ts` need under `output: "export"`.
 
-## Credit
+## License
 
-Built on **github-portfolio-template** by Girish Balaso Lade, MIT licensed. The
-structure and visual design are the template's; the content, data and copy here
-are Anurag's.
+MIT. The licence text is in [LICENSE](LICENSE).
