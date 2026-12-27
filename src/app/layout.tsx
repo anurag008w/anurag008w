@@ -7,7 +7,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "./globals.css";
 
-const BASE_URL = "https://anurag008w.github.io/github-portfolio-template";
+const BASE_URL = "https://anurag008w.github.io/portfolio";
 const GITHUB_URL = "https://github.com/anurag008w";
 
 export const viewport: Viewport = {
