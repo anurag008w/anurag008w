@@ -6,6 +6,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 const PATH = "src/data/github-snapshot.json";
 const previous = JSON.parse(readFileSync(PATH, "utf8"));
 const user = previous.user || "anurag008w";
+// Repos he asked to keep off the page. Excluded here, in the script that feeds
+// the page, so a nightly refresh cannot put them back.
+const EXCLUDED = new Set(["likhawat-studio"]);
+
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "portfolio-build" };
 
 const get = async (url, accept) => {
@@ -41,19 +45,21 @@ try {
   }
 
   const byName = new Map(list.map((r) => [r.name, r]));
-  snapshot.reposSnapshot = previous.reposSnapshot.map((entry) => {
-    const repo = byName.get(entry.name);
-    if (!repo) return entry;
-    return {
-      name: repo.name,
-      description: repo.description || "",
-      language: repo.language || "",
-      topics: (repo.topics || []).slice(0, 4),
-      stars: repo.stargazers_count || 0,
-      forks: repo.forks_count || 0,
-      url: repo.html_url,
-    };
-  });
+  snapshot.reposSnapshot = previous.reposSnapshot
+    .filter((entry) => !EXCLUDED.has(entry.name))
+    .map((entry) => {
+      const repo = byName.get(entry.name);
+      if (!repo) return entry;
+      return {
+        name: repo.name,
+        description: repo.description || "",
+        language: repo.language || "",
+        topics: (repo.topics || []).slice(0, 4),
+        stars: repo.stargazers_count || 0,
+        forks: repo.forks_count || 0,
+        url: repo.html_url,
+      };
+    });
 
   writeFileSync(PATH, JSON.stringify(snapshot, null, 2) + "\n");
   console.log("snapshot refreshed:", snapshot.repos, "repos,", snapshot.projects, "projects,", snapshot.commitsLastYear, "commits");
