@@ -84,7 +84,7 @@ export const Footer = () => {
             className="text-center md:text-right"
           >
             <h3 className="text-lg font-semibold mb-4">Get In Touch</h3>
-            <p className="text-secondary text-sm mb-4">GitHub is the easiest way to reach me.</p>
+            <p className="text-secondary text-sm mb-4"><a href="mailto:anuragwankhede65@gmail.com">anuragwankhede65@gmail.com</a></p>
             <a
               href={GITHUB_URL}
               target="_blank"
